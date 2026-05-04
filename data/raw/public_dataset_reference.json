@@ -1,0 +1,16 @@
+{
+  "primary_dataset": {
+    "name": "Banking77",
+    "url": "https://huggingface.co/datasets/PolyAI/banking77",
+    "role": "Intent classification benchmark with 77 banking support intents used in DSPy documentation examples."
+  },
+  "dspy_reference": {
+    "name": "DSPy classification optimization example",
+    "url": "https://dspy.ai/",
+    "role": "Official DSPy documentation showcasing prompt optimization for classification with Banking77."
+  },
+  "notes": [
+    "The runtime dataset in this repository is a small local sample inspired by Banking77 to keep the project lightweight and reproducible.",
+    "The project is designed to compare a manual router against a DSPy-ready routing architecture."
+  ]
+}

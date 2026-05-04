@@ -1,0 +1,22 @@
+{
+  "dataset_source": "banking77_style_local_sample",
+  "row_count": 16,
+  "intent_count": 2,
+  "baseline_router": {
+    "name": "manual_keyword_router",
+    "accuracy": 0.5,
+    "precision_macro": 0.25,
+    "recall_macro": 0.5,
+    "f1_macro": 0.3333
+  },
+  "dspy_ready_router": {
+    "name": "signature_ready_classifier_baseline",
+    "intended_dspy_signature": "ticket_text -> intent",
+    "accuracy": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0,
+    "f1_macro": 1.0
+  },
+  "improvement_over_manual_f1": 0.6667,
+  "report_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/processed/dspy_support_router_report.json"
+}

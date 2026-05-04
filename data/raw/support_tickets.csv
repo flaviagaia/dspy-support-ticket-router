@@ -1,0 +1,17 @@
+ticket_id,text,intent
+SUP-1001,my card was captured by the atm and i need help,cash_withdrawal
+SUP-1002,why is my cash withdrawal showing reversed,cash_withdrawal
+SUP-1003,i transferred money but it did not arrive,beneficiary_transfer
+SUP-1004,bank transfer is pending since yesterday,beneficiary_transfer
+SUP-1005,cash withdrawal limit is too low for this weekend,cash_withdrawal
+SUP-1006,my cash withdrawal was charged twice,cash_withdrawal
+SUP-1007,i forgot my pin and cannot use the card,cash_withdrawal
+SUP-1008,the transfer to my friend failed and money is missing,beneficiary_transfer
+SUP-1009,cash was not delivered even though the atm debited me,cash_withdrawal
+SUP-1010,why is there a bank transfer fee on this payment,beneficiary_transfer
+SUP-1011,cash withdrawal was declined but balance was reduced,cash_withdrawal
+SUP-1012,beneficiary bank transfer was cancelled automatically,beneficiary_transfer
+SUP-1013,recipient did not get the transfer i sent this morning,beneficiary_transfer
+SUP-1014,atm cash was not dispensed but the account changed,cash_withdrawal
+SUP-1015,scheduled transfer to beneficiary account is still pending,beneficiary_transfer
+SUP-1016,i need help because the atm debit happened without cash,cash_withdrawal
