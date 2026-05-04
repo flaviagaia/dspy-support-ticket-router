@@ -152,7 +152,7 @@ Confusion matrix do baseline `DSPy-ready`:
 ```bash
 python3 main.py
 python3 -m unittest discover -s tests -v
-python3 -m py_compile main.py src/data_factory.py src/modeling.py tests/test_project.py
+python3 -m py_compile main.py src/data_factory.py src/dspy_program_spec.py src/modeling.py tests/test_project.py
 ```
 
 ## Como explicar em entrevista
