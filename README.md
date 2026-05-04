@@ -40,6 +40,8 @@ Ela simula tickets com duas intenções:
    - `precision_macro`
    - `recall_macro`
    - `f1_macro`
+5. registra erros do roteador manual e do baseline `DSPy-ready`
+6. expõe uma especificação DSPy simples com assinatura e few-shot examples
 
 ## O que significa “DSPy-ready” aqui
 
@@ -56,6 +58,10 @@ Em uma próxima fase, a ideia seria trocar o baseline atual por algo como:
 - `dspy.ChainOfThought`
 - otimização com `MIPROv2`
 
+Para apoiar essa evolução, o projeto já inclui uma spec em:
+
+- [src/dspy_program_spec.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/dspy_program_spec.py)
+
 ## Ferramentas e bibliotecas
 
 - `Python`
@@ -69,6 +75,7 @@ Arquivos principais:
 
 - [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/main.py)
 - [src/data_factory.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/data_factory.py)
+- [src/dspy_program_spec.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/dspy_program_spec.py)
 - [src/modeling.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/modeling.py)
 - [tests/test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/tests/test_project.py)
 
@@ -100,14 +107,39 @@ Mesmo com apenas duas classes no sample local, o projeto já usa:
 - `recall_macro`
 - `f1_macro`
 
+### 5. Error analysis
+
+O relatório também guarda:
+
+- `manual_router_errors`
+- `dspy_ready_router_errors`
+
+Isso ajuda a mostrar exatamente onde um roteador manual falha e por que uma abordagem mais estruturada, como DSPy, tende a ser mais robusta.
+
 ## Resultados atuais
 
 - `dataset_source = banking77_style_local_sample`
-- `row_count = 12`
+- `row_count = 16`
+- `train_row_count = 12`
+- `test_row_count = 4`
 - `intent_count = 2`
-- comparação entre:
-  - `manual_keyword_router`
-  - `signature_ready_classifier_baseline`
+- `manual_keyword_router f1_macro = 0.3333`
+- `signature_ready_classifier_baseline f1_macro = 1.0`
+- `improvement_over_manual_f1 = 0.6667`
+
+Confusion matrix do roteador manual:
+
+| Real \\ Predito | beneficiary_transfer | cash_withdrawal |
+|---|---:|---:|
+| beneficiary_transfer | `0` | `2` |
+| cash_withdrawal | `0` | `2` |
+
+Confusion matrix do baseline `DSPy-ready`:
+
+| Real \\ Predito | beneficiary_transfer | cash_withdrawal |
+|---|---:|---:|
+| beneficiary_transfer | `2` | `0` |
+| cash_withdrawal | `0` | `2` |
 
 ## Artefatos gerados
 
@@ -126,6 +158,10 @@ python3 -m py_compile main.py src/data_factory.py src/modeling.py tests/test_pro
 ## Como explicar em entrevista
 
 > Eu escolhi um problema de intent classification porque ele é um ótimo candidato para DSPy: a entrada e a saída são bem definidas, existe uma métrica objetiva e faz sentido comparar um baseline manual com uma arquitetura preparada para otimização de prompts. O projeto mostra exatamente o ponto onde o DSPy agregaria valor na próxima etapa.
+
+Versão mais forte:
+
+> Eu incluí um roteador manual simples, um baseline supervisionado `DSPy-ready`, análise de erros e uma spec com assinatura `ticket_text -> intent`. Assim, fica claro onde a heurística falha, onde a abordagem estruturada melhora e como o projeto pode evoluir para `dspy.Predict` ou `MIPROv2`.
 
 ## Próximos passos
 

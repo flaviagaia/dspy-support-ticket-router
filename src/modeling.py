@@ -7,7 +7,7 @@ from typing import Dict, List
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.pipeline import Pipeline
 
 from .data_factory import build_sample_dataset
@@ -26,11 +26,15 @@ def _manual_router(text: str) -> str:
 
 
 def _evaluate_predictions(y_true: List[str], y_pred: List[str]) -> Dict[str, float]:
+    labels = sorted(set(y_true) | set(y_pred))
+    matrix = confusion_matrix(y_true, y_pred, labels=labels)
     return {
         "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
         "precision_macro": round(float(precision_score(y_true, y_pred, average="macro", zero_division=0)), 4),
         "recall_macro": round(float(recall_score(y_true, y_pred, average="macro", zero_division=0)), 4),
         "f1_macro": round(float(f1_score(y_true, y_pred, average="macro", zero_division=0)), 4),
+        "labels": labels,
+        "confusion_matrix": matrix.tolist(),
     }
 
 
@@ -39,6 +43,21 @@ def _train_test_rows(rows: List[Dict[str, str]]) -> tuple[List[Dict[str, str]], 
     train_rows = [row for row in rows if row["ticket_id"] not in test_ids]
     test_rows = [row for row in rows if row["ticket_id"] in test_ids]
     return train_rows, test_rows
+
+
+def _prediction_rows(test_rows: List[Dict[str, str]], predictions: List[str]) -> List[Dict[str, str]]:
+    rows: List[Dict[str, str]] = []
+    for row, prediction in zip(test_rows, predictions):
+        rows.append(
+            {
+                "ticket_id": row["ticket_id"],
+                "text": row["text"],
+                "actual_intent": row["intent"],
+                "predicted_intent": prediction,
+                "correct": prediction == row["intent"],
+            }
+        )
+    return rows
 
 
 def run_modeling(base_dir: Path) -> Dict[str, object]:
@@ -52,6 +71,7 @@ def run_modeling(base_dir: Path) -> Dict[str, object]:
 
     manual_predictions = [_manual_router(text) for text in x_test]
     manual_metrics = _evaluate_predictions(y_test, manual_predictions)
+    manual_prediction_rows = _prediction_rows(test_rows, manual_predictions)
 
     sklearn_router = Pipeline(
         steps=[
@@ -62,6 +82,7 @@ def run_modeling(base_dir: Path) -> Dict[str, object]:
     sklearn_router.fit(x_train, y_train)
     sklearn_predictions = sklearn_router.predict(x_test)
     sklearn_metrics = _evaluate_predictions(y_test, list(sklearn_predictions))
+    sklearn_prediction_rows = _prediction_rows(test_rows, list(sklearn_predictions))
 
     processed_dir = base_dir / "data" / "processed"
     processed_dir.mkdir(parents=True, exist_ok=True)
@@ -70,6 +91,8 @@ def run_modeling(base_dir: Path) -> Dict[str, object]:
         "dataset_source": dataset_info["dataset_source"],
         "row_count": len(rows),
         "intent_count": len(sorted({row["intent"] for row in rows})),
+        "train_row_count": len(train_rows),
+        "test_row_count": len(test_rows),
         "baseline_router": {
             "name": "manual_keyword_router",
             **manual_metrics,
@@ -80,6 +103,8 @@ def run_modeling(base_dir: Path) -> Dict[str, object]:
             **sklearn_metrics,
         },
         "improvement_over_manual_f1": round(sklearn_metrics["f1_macro"] - manual_metrics["f1_macro"], 4),
+        "manual_router_errors": [row for row in manual_prediction_rows if not row["correct"]],
+        "dspy_ready_router_errors": [row for row in sklearn_prediction_rows if not row["correct"]],
         "report_artifact": str(report_path),
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

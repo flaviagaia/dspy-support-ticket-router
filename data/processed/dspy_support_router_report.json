@@ -2,12 +2,28 @@
   "dataset_source": "banking77_style_local_sample",
   "row_count": 16,
   "intent_count": 2,
+  "train_row_count": 12,
+  "test_row_count": 4,
   "baseline_router": {
     "name": "manual_keyword_router",
     "accuracy": 0.5,
     "precision_macro": 0.25,
     "recall_macro": 0.5,
-    "f1_macro": 0.3333
+    "f1_macro": 0.3333,
+    "labels": [
+      "beneficiary_transfer",
+      "cash_withdrawal"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ]
   },
   "dspy_ready_router": {
     "name": "signature_ready_classifier_baseline",
@@ -15,8 +31,39 @@
     "accuracy": 1.0,
     "precision_macro": 1.0,
     "recall_macro": 1.0,
-    "f1_macro": 1.0
+    "f1_macro": 1.0,
+    "labels": [
+      "beneficiary_transfer",
+      "cash_withdrawal"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ]
   },
   "improvement_over_manual_f1": 0.6667,
+  "manual_router_errors": [
+    {
+      "ticket_id": "SUP-1003",
+      "text": "i transferred money but it did not arrive",
+      "actual_intent": "beneficiary_transfer",
+      "predicted_intent": "cash_withdrawal",
+      "correct": false
+    },
+    {
+      "ticket_id": "SUP-1008",
+      "text": "the transfer to my friend failed and money is missing",
+      "actual_intent": "beneficiary_transfer",
+      "predicted_intent": "cash_withdrawal",
+      "correct": false
+    }
+  ],
+  "dspy_ready_router_errors": [],
   "report_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/processed/dspy_support_router_report.json"
 }
