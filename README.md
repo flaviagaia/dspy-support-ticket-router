@@ -60,7 +60,7 @@ Em uma próxima fase, a ideia seria trocar o baseline atual por algo como:
 
 Para apoiar essa evolução, o projeto já inclui uma spec em:
 
-- [src/dspy_program_spec.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/dspy_program_spec.py)
+- [src/dspy_program_spec.py](src/dspy_program_spec.py)
 
 ## Ferramentas e bibliotecas
 
@@ -73,11 +73,11 @@ Para apoiar essa evolução, o projeto já inclui uma spec em:
 
 Arquivos principais:
 
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/main.py)
-- [src/data_factory.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/data_factory.py)
-- [src/dspy_program_spec.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/dspy_program_spec.py)
-- [src/modeling.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/src/modeling.py)
-- [tests/test_project.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/tests/test_project.py)
+- [main.py](main.py)
+- [src/data_factory.py](src/data_factory.py)
+- [src/dspy_program_spec.py](src/dspy_program_spec.py)
+- [src/modeling.py](src/modeling.py)
+- [tests/test_project.py](tests/test_project.py)
 
 ## Técnicas utilizadas
 
@@ -143,9 +143,9 @@ Confusion matrix do baseline `DSPy-ready`:
 
 ## Artefatos gerados
 
-- [data/raw/support_tickets.csv](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/raw/support_tickets.csv)
-- [data/raw/public_dataset_reference.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/raw/public_dataset_reference.json)
-- [data/processed/dspy_support_router_report.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/processed/dspy_support_router_report.json)
+- [data/raw/support_tickets.csv](data/raw/support_tickets.csv)
+- [data/raw/public_dataset_reference.json](data/raw/public_dataset_reference.json)
+- [data/processed/dspy_support_router_report.json](data/processed/dspy_support_router_report.json)
 
 ## Como executar
 
@@ -155,13 +155,6 @@ python3 -m unittest discover -s tests -v
 python3 -m py_compile main.py src/data_factory.py src/dspy_program_spec.py src/modeling.py tests/test_project.py
 ```
 
-## Como explicar em entrevista
-
-> Eu escolhi um problema de intent classification porque ele é um ótimo candidato para DSPy: a entrada e a saída são bem definidas, existe uma métrica objetiva e faz sentido comparar um baseline manual com uma arquitetura preparada para otimização de prompts. O projeto mostra exatamente o ponto onde o DSPy agregaria valor na próxima etapa.
-
-Versão mais forte:
-
-> Eu incluí um roteador manual simples, um baseline supervisionado `DSPy-ready`, análise de erros e uma spec com assinatura `ticket_text -> intent`. Assim, fica claro onde a heurística falha, onde a abordagem estruturada melhora e como o projeto pode evoluir para `dspy.Predict` ou `MIPROv2`.
 
 ## Próximos passos
 

@@ -65,5 +65,5 @@
     }
   ],
   "dspy_ready_router_errors": [],
-  "report_artifact": "/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/dspy-support-ticket-router/data/processed/dspy_support_router_report.json"
+  "report_artifact": "data/processed/dspy_support_router_report.json"
 }
