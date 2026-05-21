@@ -41,6 +41,14 @@ SAMPLE_ROWS = [
     {"ticket_id": "SUP-1014", "text": "atm cash was not dispensed but the account changed", "intent": "cash_withdrawal"},
     {"ticket_id": "SUP-1015", "text": "scheduled transfer to beneficiary account is still pending", "intent": "beneficiary_transfer"},
     {"ticket_id": "SUP-1016", "text": "i need help because the atm debit happened without cash", "intent": "cash_withdrawal"},
+    {"ticket_id": "SUP-1017", "text": "recipient account still has not received the payment i routed", "intent": "beneficiary_transfer"},
+    {"ticket_id": "SUP-1018", "text": "my payout to another bank account remains in processing", "intent": "beneficiary_transfer"},
+    {"ticket_id": "SUP-1019", "text": "the machine debited me but did not hand out any notes", "intent": "cash_withdrawal"},
+    {"ticket_id": "SUP-1020", "text": "self service terminal kept my card after the withdrawal attempt", "intent": "cash_withdrawal"},
+    {"ticket_id": "SUP-1021", "text": "my external payment to the recipient is stuck in review", "intent": "beneficiary_transfer"},
+    {"ticket_id": "SUP-1022", "text": "i tried to take money out but the dispenser failed", "intent": "cash_withdrawal"},
+    {"ticket_id": "SUP-1023", "text": "the payee was not credited after i moved funds out", "intent": "beneficiary_transfer"},
+    {"ticket_id": "SUP-1024", "text": "account was charged during the withdrawal attempt and no money came out", "intent": "cash_withdrawal"},
 ]
 
 

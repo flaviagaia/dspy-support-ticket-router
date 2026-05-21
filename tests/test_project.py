@@ -21,10 +21,10 @@ class DspySupportTicketRouterTestCase(unittest.TestCase):
     def test_modeling_contract(self) -> None:
         report = run_modeling(self.base_dir)
         self.assertEqual(report["dataset_source"], "banking77_style_local_sample")
-        self.assertEqual(report["row_count"], 16)
+        self.assertEqual(report["row_count"], 24)
         self.assertEqual(report["intent_count"], 2)
-        self.assertEqual(report["train_row_count"], 12)
-        self.assertEqual(report["test_row_count"], 4)
+        self.assertEqual(report["train_row_count"], 18)
+        self.assertEqual(report["test_row_count"], 6)
         self.assertIn("baseline_router", report)
         self.assertIn("dspy_ready_router", report)
         self.assertGreaterEqual(report["dspy_ready_router"]["f1_macro"], report["baseline_router"]["f1_macro"])
@@ -32,6 +32,7 @@ class DspySupportTicketRouterTestCase(unittest.TestCase):
         self.assertIn("manual_router_errors", report)
         self.assertIn("dspy_ready_router_errors", report)
         self.assertTrue(Path(report["report_artifact"]).exists())
+        self.assertLess(report["dspy_ready_router"]["f1_macro"], 1.0)
 
     def test_dspy_spec_contract(self) -> None:
         spec = export_spec()

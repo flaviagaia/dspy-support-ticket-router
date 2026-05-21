@@ -15,3 +15,11 @@ SUP-1013,recipient did not get the transfer i sent this morning,beneficiary_tran
 SUP-1014,atm cash was not dispensed but the account changed,cash_withdrawal
 SUP-1015,scheduled transfer to beneficiary account is still pending,beneficiary_transfer
 SUP-1016,i need help because the atm debit happened without cash,cash_withdrawal
+SUP-1017,recipient account still has not received the payment i routed,beneficiary_transfer
+SUP-1018,my payout to another bank account remains in processing,beneficiary_transfer
+SUP-1019,the machine debited me but did not hand out any notes,cash_withdrawal
+SUP-1020,self service terminal kept my card after the withdrawal attempt,cash_withdrawal
+SUP-1021,my external payment to the recipient is stuck in review,beneficiary_transfer
+SUP-1022,i tried to take money out but the dispenser failed,cash_withdrawal
+SUP-1023,the payee was not credited after i moved funds out,beneficiary_transfer
+SUP-1024,account was charged during the withdrawal attempt and no money came out,cash_withdrawal

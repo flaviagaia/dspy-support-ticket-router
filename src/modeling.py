@@ -39,7 +39,7 @@ def _evaluate_predictions(y_true: List[str], y_pred: List[str]) -> Dict[str, flo
 
 
 def _train_test_rows(rows: List[Dict[str, str]]) -> tuple[List[Dict[str, str]], List[Dict[str, str]]]:
-    test_ids = {"SUP-1003", "SUP-1008", "SUP-1014", "SUP-1016"}
+    test_ids = {"SUP-1003", "SUP-1014", "SUP-1017", "SUP-1020", "SUP-1021", "SUP-1022"}
     train_rows = [row for row in rows if row["ticket_id"] not in test_ids]
     test_rows = [row for row in rows if row["ticket_id"] in test_ids]
     return train_rows, test_rows
@@ -105,7 +105,7 @@ def run_modeling(base_dir: Path) -> Dict[str, object]:
         "improvement_over_manual_f1": round(sklearn_metrics["f1_macro"] - manual_metrics["f1_macro"], 4),
         "manual_router_errors": [row for row in manual_prediction_rows if not row["correct"]],
         "dspy_ready_router_errors": [row for row in sklearn_prediction_rows if not row["correct"]],
-        "report_artifact": str(report_path),
+        "report_artifact": str(Path("data") / "processed" / "dspy_support_router_report.json"),
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report

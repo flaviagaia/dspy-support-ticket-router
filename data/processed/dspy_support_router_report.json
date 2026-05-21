@@ -1,9 +1,9 @@
 {
   "dataset_source": "banking77_style_local_sample",
-  "row_count": 16,
+  "row_count": 24,
   "intent_count": 2,
-  "train_row_count": 12,
-  "test_row_count": 4,
+  "train_row_count": 18,
+  "test_row_count": 6,
   "baseline_router": {
     "name": "manual_keyword_router",
     "accuracy": 0.5,
@@ -17,21 +17,21 @@
     "confusion_matrix": [
       [
         0,
-        2
+        3
       ],
       [
         0,
-        2
+        3
       ]
     ]
   },
   "dspy_ready_router": {
     "name": "signature_ready_classifier_baseline",
     "intended_dspy_signature": "ticket_text -> intent",
-    "accuracy": 1.0,
-    "precision_macro": 1.0,
-    "recall_macro": 1.0,
-    "f1_macro": 1.0,
+    "accuracy": 0.6667,
+    "precision_macro": 0.6667,
+    "recall_macro": 0.6667,
+    "f1_macro": 0.6667,
     "labels": [
       "beneficiary_transfer",
       "cash_withdrawal"
@@ -39,15 +39,15 @@
     "confusion_matrix": [
       [
         2,
-        0
+        1
       ],
       [
-        0,
+        1,
         2
       ]
     ]
   },
-  "improvement_over_manual_f1": 0.6667,
+  "improvement_over_manual_f1": 0.3334,
   "manual_router_errors": [
     {
       "ticket_id": "SUP-1003",
@@ -57,13 +57,35 @@
       "correct": false
     },
     {
-      "ticket_id": "SUP-1008",
-      "text": "the transfer to my friend failed and money is missing",
+      "ticket_id": "SUP-1017",
+      "text": "recipient account still has not received the payment i routed",
+      "actual_intent": "beneficiary_transfer",
+      "predicted_intent": "cash_withdrawal",
+      "correct": false
+    },
+    {
+      "ticket_id": "SUP-1021",
+      "text": "my external payment to the recipient is stuck in review",
       "actual_intent": "beneficiary_transfer",
       "predicted_intent": "cash_withdrawal",
       "correct": false
     }
   ],
-  "dspy_ready_router_errors": [],
+  "dspy_ready_router_errors": [
+    {
+      "ticket_id": "SUP-1003",
+      "text": "i transferred money but it did not arrive",
+      "actual_intent": "beneficiary_transfer",
+      "predicted_intent": "cash_withdrawal",
+      "correct": false
+    },
+    {
+      "ticket_id": "SUP-1022",
+      "text": "i tried to take money out but the dispenser failed",
+      "actual_intent": "cash_withdrawal",
+      "predicted_intent": "beneficiary_transfer",
+      "correct": false
+    }
+  ],
   "report_artifact": "data/processed/dspy_support_router_report.json"
 }

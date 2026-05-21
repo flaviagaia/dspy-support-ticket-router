@@ -119,27 +119,39 @@ Isso ajuda a mostrar exatamente onde um roteador manual falha e por que uma abor
 ## Resultados atuais
 
 - `dataset_source = banking77_style_local_sample`
-- `row_count = 16`
-- `train_row_count = 12`
-- `test_row_count = 4`
+- `row_count = 24`
+- `train_row_count = 18`
+- `test_row_count = 6`
 - `intent_count = 2`
 - `manual_keyword_router f1_macro = 0.3333`
-- `signature_ready_classifier_baseline f1_macro = 1.0`
-- `improvement_over_manual_f1 = 0.6667`
+- `signature_ready_classifier_baseline f1_macro = 0.6667`
+- `improvement_over_manual_f1 = 0.3334`
+
+Leitura importante:
+
+- a matriz de confusão do roteador manual **não está errada**;
+- ela mostra que o baseline manual colapsa praticamente tudo para `cash_withdrawal`;
+- por isso a célula de acerto de `beneficiary_transfer` fica zerada.
 
 Confusion matrix do roteador manual:
 
 | Real \\ Predito | beneficiary_transfer | cash_withdrawal |
 |---|---:|---:|
-| beneficiary_transfer | `0` | `2` |
-| cash_withdrawal | `0` | `2` |
+| beneficiary_transfer | `0` | `3` |
+| cash_withdrawal | `0` | `3` |
 
 Confusion matrix do baseline `DSPy-ready`:
 
 | Real \\ Predito | beneficiary_transfer | cash_withdrawal |
 |---|---:|---:|
-| beneficiary_transfer | `2` | `0` |
-| cash_withdrawal | `0` | `2` |
+| beneficiary_transfer | `2` | `1` |
+| cash_withdrawal | `1` | `2` |
+
+Isso deixa o benchmark mais crível:
+
+- o baseline supervisionado ainda supera o roteador manual;
+- mas já existe confusão lexical real entre tickets ambíguos;
+- o projeto fica mais honesto como laboratório para futura otimização com DSPy.
 
 ## Artefatos gerados
 
@@ -162,6 +174,7 @@ python3 -m py_compile main.py src/data_factory.py src/dspy_program_spec.py src/m
 - testar `dspy.ChainOfThought`
 - compilar com `MIPROv2`
 - ampliar o sample local para mais intenções do Banking77
+- testar assinaturas DSPy sobre casos lexicalmente ambíguos
 
 ## English
 
